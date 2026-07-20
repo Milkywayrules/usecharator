@@ -26,3 +26,5 @@ no need to handle empty / unconfigured (like github oauth, r2, and others), just
 stop if it is mandatory for user/human to provide it NOW. continue if it can be defered withouth any extra temporary implementation to pass it.
 
 8. use t3 env for runtime env validations.
+
+9. DONT ADD ANOTHER EPIC. STOP RESEARCH. STOP EXPLORE. STOP MAKING NEW FEATURES / MODULES, FINISH WHAT ALREADY STARTED & PLANNED & AGREED. FINALIZED PROJECT END-TO-END. GET YOUR CONFIDENT FOR PUBLIC DEPLOYMENT TO ~100%. WORK ON IT.
