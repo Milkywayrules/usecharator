@@ -5,31 +5,31 @@
       "source": "milkywayrules/verasic-skills",
       "sourceType": "github",
       "skillPath": "skills/verasic-bugbot/SKILL.md",
-      "computedHash": "633645b17e30f3926f6eda6fcf5faa3f2adc807fbeafaa9f250934479c4f529a"
+      "computedHash": "d24b2dc7f46580cd8ad6398b3badb897f26cce5a3ff33f6de0359631320ca820"
     },
     "verasic-fusion": {
       "source": "milkywayrules/verasic-skills",
       "sourceType": "github",
       "skillPath": "skills/verasic-fusion/SKILL.md",
-      "computedHash": "efe45435d0934e9bb11c5e97684edbbbcb6c96c51eb253bc12cb335a41f2e21b"
+      "computedHash": "7ab5572b95489f6dbab5002094eaf7f941dd99b5726a897b2600d68d5f5ef269"
     },
     "verasic-git-commits": {
       "source": "milkywayrules/verasic-skills",
       "sourceType": "github",
       "skillPath": "skills/verasic-git-commits/SKILL.md",
-      "computedHash": "54811f0d75f982118496b100cca48bb02415765f4bc90ba6151b50b8235dac9d"
+      "computedHash": "4c03704023a5c5073bd3cd806f65a686df3096f2b269aa536429087b8770c52e"
     },
     "verasic-github-env": {
       "source": "milkywayrules/verasic-skills",
       "sourceType": "github",
       "skillPath": "skills/verasic-github-env/SKILL.md",
-      "computedHash": "ce43f8d22eec8e47ca495387cb7f6729b5b305549ba70f2bacc7c5fb320ae826"
+      "computedHash": "a76a71a024e52257366ef67ee6417d9ba36ffe6008a00427ad6b3c0c96963eae"
     },
     "verasic-init": {
       "source": "milkywayrules/verasic-skills",
       "sourceType": "github",
       "skillPath": "skills/verasic-init/SKILL.md",
-      "computedHash": "2c1d642953c7f7c3aadfd52e209f98608f095645d2221abf2c6c0d71d1412f9d"
+      "computedHash": "70de6ae817631c05f77e718bda20853ab109677d67f16d0ff06a9dfe7c8beabd"
     }
   }
 }
