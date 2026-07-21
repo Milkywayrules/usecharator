@@ -2,13 +2,27 @@
 
 ## Hard gate to follow
 
-<!-- You must endlessly work. no automated end here.
+```algo
+function harness_gate():
+  if exists("AGENTS_STOP_FLAG"):
+    apply(read("AGENTS_STOP_FLAG") or ∅)
+    return HALT
 
-you will only stop if i force stop or terminate you. except that you always work, think, improve, ideation, proposing, and anything you can think of. -->
+  if exists("AGENTS_START_FLAG"):
+    policy = ENDLESS_WORK ∧ TERMINATE_ONLY_ON_KING_FORCE_STOP
+    apply(read("AGENTS_START_FLAG") or ∅)
+    return RUN(policy)
+
+  return CHAT_ONLY
+```
+
+**Precedence:** `AGENTS_STOP_FLAG` > `AGENTS_START_FLAG` > chat-only (no autonomous loop).
+
+**Flag semantics:** existence = gate; body = optional King instructions (may be blank).
+
+**Re-check:** every turn and every 10 minutes or per story/work-unit.
 
 NEVER TOUCH THIS FILE. IVE SEEN YOU DO IT A COUPLE OF TIMES, IT CAUSES DRIFT ON THE AI AGENT.
-
-you decide when you going to stop. i recommend when 100% done & 100% confident for production deployment.
 
 study competitor, study on internet, study on competitions, study and research from anywhere. be creative, be explorative, be curious.
 
@@ -19,7 +33,7 @@ dumb / dead-ass simple task (like commit, push, github-related, wording, explore
 ### Always check this periodically (like 10 minutes or per epic)
 
 - the user (King) will append anything you need to follow (update your memory index cache) in [here](HARNESS-ADDITIONAL-INSTRUCTIONS.md).
-- when you to stop? if [AGENTS_STOP_FILE](./AGENTS_STOP_FILE) exist.
+- re-run `harness_gate()` — flags live at repo root: [AGENTS_STOP_FLAG](./AGENTS_STOP_FLAG), [AGENTS_START_FLAG](./AGENTS_START_FLAG).
 - there are user / human mandatory input / answer? append to [HARNESS-HUMAN-INPUT](./HARNESS-HUMAN-INPUT.md). prefer actionable and checklist item format, if possible.
 
 ## Need human / user approval? Raise to [right-hand] of user

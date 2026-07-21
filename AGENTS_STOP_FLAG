@@ -1,0 +1,8 @@
+stopped: 2026-07-20T21:41+07 — King requested stop.
+
+resume: delete this file.
+
+state at stop:
+- harness items 1–8 agent-doable work done on main (PR #11–#14)
+- section A (King deploy creds) still open
+- Opus right-hand sign-off optional / not blocking

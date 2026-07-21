@@ -68,7 +68,7 @@ Right-hand decisions closed without King input:
 
 ## C) Production-confidence sign-off
 
-Orchestrator + right-hand unanimous gate before creating `HARNESS-START-FILE`.
+Orchestrator + right-hand unanimous gate before King enables the automation loop (`AGENTS_START_FLAG`).
 
 - [x] All agent-doable harness items merged to `main` + CI green (PR #7, #11, #12 — run `29731143940`; PR #13 deploy docs — run pending at merge)
 - [x] Orchestrator sign-off — harness #5 verified locally (turbo + e2e) 2026-07-20
@@ -77,7 +77,7 @@ Orchestrator + right-hand unanimous gate before creating `HARNESS-START-FILE`.
 - [ ] Right-hand Opus sign-off *(optional retry each epic batch — not blocking agent work or harness closure)*
 - [x] Right-hand Composer sign-off — implementer verified build/lint/typecheck/test + e2e 2026-07-20
 
-**Do not create `HARNESS-START-FILE` yet** — King must close section **A** and section **F** first; see section **G**.
+**Do not create `AGENTS_START_FLAG` yet** — King must close section **A** and section **F** first; see section **G**.
 
 - [x] Branch cleanup PR merged 2026-07-20 — stale harness doc commits landed via `chore/harness-branch-cleanup`; local merged feature branches deleted after merge
 
@@ -115,10 +115,10 @@ Orchestrator checks every box; no King creds required (agent generates secrets v
 King-authored rules live in `AGENTS.md`; agents mirror operational discipline here because agents must not edit that file.
 
 - append human blockers and open decisions to this file immediately when discovered — never leave it empty while blockers exist
-- orchestrator decides when to stop; target 100% done & 100% confident for production deployment before creating `HARNESS-START-FILE`
-- post-harness agent epics (section **H**) run without `HARNESS-START-FILE` — only live deploy waits on King (sections **A** / **F**)
+- automation loop ON only when King creates `AGENTS_START_FLAG` (see `harness_gate()` in `AGENTS.md`); target 100% done & production-confident before enabling
+- post-harness agent epics (section **H**) run without `AGENTS_START_FLAG` — only live deploy waits on King (sections **A** / **F**)
 - orchestrator may research, propose, and run right-hand reviews at any time
-- `AGENTS_STOP_FILE` always wins — delete it to allow work; create it to force stop
+- `AGENTS_STOP_FLAG` always wins — delete it to allow work; create it to force stop
 
 ---
 
@@ -186,7 +186,7 @@ As of 2026-07-20, all agent-implementable harness work for items **1–5** and *
 
 Agents **continue post-harness epics** (Pact contract tests, CI hardening, polish) without waiting for section **A** or **F**. King deploy is parallel work, not a gate on agent implementation.
 
-**`HARNESS-START-FILE` must not be created yet** — King must close section **F** for live deploy. That does **not** stop agent epics; see section **H**. No placeholder file exists at repo root (intentional).
+**`AGENTS_START_FLAG` must not be created yet** — King must close section **F** for live deploy. That does **not** stop agent epics; see section **H**.
 
 **All section H epics complete 2026-07-20** — agent implement loop complete for code; King §F for live deploy only.
 
