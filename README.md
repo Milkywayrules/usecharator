@@ -50,6 +50,9 @@ docker compose up -d postgres
 # copy env template and adjust if needed
 cp .env.example .env
 
+# generate required dev secrets (paste stdout values into .env)
+bun run secrets:generate --values
+
 # apply database migrations
 bun run --filter=@charator/db db:migrate
 
@@ -97,6 +100,8 @@ Env vars: `PAYMENT_PROVIDER`, `PAYMENT_WEBHOOK_SECRET`, `WEB_APP_URL`. See `.env
 | `bun run lint`                                     | Biome + Ultracite check                                               |
 | `bun run typecheck`                                | TypeScript `--noEmit` across workspaces                               |
 | `bun run ci:smoke`                                 | API + Postgres smoke checks (requires running API and `DATABASE_URL`) |
+| `bun run secrets:generate`                         | Print openssl commands for local auth/encryption secrets (`--values` to emit paste-ready lines) |
+| `bun run deploy:preflight`                         | Production boot check against `.env.production` before Coolify deploy |
 | `bun run prod:boot-check -- --env .env.production` | Validate production STOP env keys before deploy                       |
 | `bun run e2e`                                      | Playwright end-to-end tests (Chromium; see Testing below)             |
 
