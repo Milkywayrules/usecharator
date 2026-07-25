@@ -1,4 +1,5 @@
 name: CI
+# verasic-governance-ci: managed
 
 on:
   push:
@@ -185,3 +186,11 @@ jobs:
 
       - name: Prod boot check (rehearsal env)
         run: bun scripts/prod-boot-check.ts --env docs/env.prod-rehearsal.example
+
+  ci:
+    name: ci
+    needs: [fast, e2e, integration]
+    runs-on: ubuntu-latest
+    steps:
+      - name: All checks passed
+        run: echo "All checks passed"

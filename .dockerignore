@@ -31,7 +31,8 @@ playwright-report
 blob-report
 
 # harness files (never bake into images)
-AGENTS_STOP_FILE
+AGENTS_STOP_FLAG
+AGENTS_START_FLAG
 HARNESS-*.md
 
 # logs

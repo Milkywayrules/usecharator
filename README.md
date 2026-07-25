@@ -90,15 +90,15 @@ Env vars: `PAYMENT_PROVIDER`, `PAYMENT_WEBHOOK_SECRET`, `WEB_APP_URL`. See `.env
 
 ## Scripts
 
-| Command | Description |
-| --- | --- |
-| `bun dev` | Start all apps in dev mode (Turbo) |
-| `bun run build` | Production build (Turbo) |
-| `bun run lint` | Biome + Ultracite check |
-| `bun run typecheck` | TypeScript `--noEmit` across workspaces |
-| `bun run ci:smoke` | API + Postgres smoke checks (requires running API and `DATABASE_URL`) |
-| `bun run prod:boot-check -- --env .env.production` | Validate production STOP env keys before deploy |
-| `bun run e2e` | Playwright end-to-end tests (Chromium; see Testing below) |
+| Command                                            | Description                                                           |
+| -------------------------------------------------- | --------------------------------------------------------------------- |
+| `bun dev`                                          | Start all apps in dev mode (Turbo)                                    |
+| `bun run build`                                    | Production build (Turbo)                                              |
+| `bun run lint`                                     | Biome + Ultracite check                                               |
+| `bun run typecheck`                                | TypeScript `--noEmit` across workspaces                               |
+| `bun run ci:smoke`                                 | API + Postgres smoke checks (requires running API and `DATABASE_URL`) |
+| `bun run prod:boot-check -- --env .env.production` | Validate production STOP env keys before deploy                       |
+| `bun run e2e`                                      | Playwright end-to-end tests (Chromium; see Testing below)             |
 
 ## Testing
 
@@ -173,4 +173,4 @@ Public metadata (no auth): `GET /api/v1/themes`, `GET /api/v1/spec/catalog`, `PO
 
 ## Agent harness
 
-Operational status and King-only blockers live in [`HARNESS-HUMAN-INPUT.md`](./HARNESS-HUMAN-INPUT.md). `HARNESS-START-FILE` is intentionally absent until King completes the live deploy checklist (section F) — agent epics continue without it.
+Operational status and King-only blockers live in [`HARNESS-HUMAN-INPUT.md`](./HARNESS-HUMAN-INPUT.md). Automation loop is gated by repo-root flag files — see `harness_gate()` in [`AGENTS.md`](./AGENTS.md).
