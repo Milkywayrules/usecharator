@@ -10,6 +10,7 @@ pre-commit:
 pre-push:
   commands:
     governance-pre-push:
+      use_stdin: true
       run: bash .github/verasic-governance/hooks/pre-push {1}
 
 # commit-msg wired by wire-hooks.sh when verasic-git-commits-convention is present:
