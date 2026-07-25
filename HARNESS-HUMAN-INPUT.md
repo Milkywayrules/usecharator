@@ -77,7 +77,7 @@ Orchestrator + right-hand unanimous gate before King enables the automation loop
 - [ ] Right-hand Opus sign-off *(optional retry each epic batch — not blocking agent work or harness closure)*
 - [x] Right-hand Composer sign-off — implementer verified build/lint/typecheck/test + e2e 2026-07-20
 
-**Do not create `AGENTS_START_FLAG` yet** — King must close section **A** and section **F** first; see section **G**.
+**`AGENTS_START_FLAG` is King-controlled** — King created it at repo root (not committed); section **A** and **F** remain open for live production deploy; see section **G**.
 
 - [x] Branch cleanup PR merged 2026-07-20 — stale harness doc commits landed via `chore/harness-branch-cleanup`; local merged feature branches deleted after merge
 
@@ -90,12 +90,12 @@ Orchestrator checks every box; no King creds required (agent generates secrets v
 | # | Check | Status | Evidence (2026-07-20) |
 |---|-------|--------|------------------------|
 | D1 | Harness items **1–8 DONE** on `main` | [x] | Section B — agent-doable items 1–5, 7–8 DONE (PR #11–#13); item 6 ongoing discipline only |
-| D2 | **CI green** on `main` (fast + integration + e2e) | [x] | `gh run view 29726716175` → fast, integration, e2e all `success`; post PR #12 merge: `gh run view 29731143940` green |
+| D2 | **CI green** on `main` (fast + integration + e2e) | [x] | `gh run view 29726716175` → fast, integration, e2e all `success`; post PR #12 merge: `gh run view 29731143940` green; post PR #30 merge: `gh run view 30159843287` green |
 | D3 | **README quickstart boots** | [x] | `POSTGRES_PORT=5433 docker compose up -d postgres` (5432 occupied) → `cp .env.example .env` → openssl secrets for `BETTER_AUTH_SECRET`, `KEY_ENCRYPTION_MASTER_KEY`, `PAYMENT_WEBHOOK_SECRET` → `source .env && bun run --filter=@charator/db db:migrate` → `bun --env-file=.env run --filter=@charator/api dev` + web on :3000 |
 | D4 | **API health + observability headers** | [x] | `curl -sI http://127.0.0.1:3001/api/health` → `200`, `x-content-type-options: nosniff`, `x-request-id` present |
 | D5 | **OpenAPI docs public + noindex** | [x] | `curl -sI http://127.0.0.1:3001/api/v1/docs` → `200`, `x-robots-tag: noindex` |
 | D6 | **Web serves** | [x] | `curl -sI http://127.0.0.1:3000` → `200` |
-| D7 | **Unit + lint + typecheck pass** | [x] | `bunx turbo build lint typecheck test` → exit 0 (28/28 tasks) |
+| D7 | **Unit + lint + typecheck pass** | [x] | `bunx turbo build lint typecheck test` → exit 0 (31/31 tasks) 2026-07-25 |
 | D8 | **Integration smoke pass** | [x] | `bun run ci:smoke` → `ci smoke passed`; CI integration job success on run `29726716175` |
 | D9 | **E2e pass** | [x] | CI e2e job success on run `29726716175` (local e2e skipped — port 5432 occupied by unrelated Postgres) |
 | D10 | **Mock billing path works** | [x] | `bun run ci:smoke` → `mock checkout completed via webhook path` + `subscription active and user tier is plus` |
