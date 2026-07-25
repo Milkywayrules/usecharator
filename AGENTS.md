@@ -6,7 +6,7 @@
 function harness_gate():
   if exists("AGENTS_STOP_FLAG"):
     apply(read("AGENTS_STOP_FLAG") or ∅)
-    return HALT
+    return HALT  // HALT = CHAT_ONLY ∧ apply(stop body); King chat always OK
 
   if exists("AGENTS_START_FLAG"):
     policy = ENDLESS_WORK ∧ TERMINATE_ONLY_ON_KING_FORCE_STOP
@@ -17,6 +17,8 @@ function harness_gate():
 ```
 
 **Precedence:** `AGENTS_STOP_FLAG` > `AGENTS_START_FLAG` > chat-only (no autonomous loop).
+
+**HALT semantics:** autonomous loop OFF; King chat always allowed — same as `CHAT_ONLY` plus optional stop-body instructions. Stop flag never blocks King messages.
 
 **Flag semantics:** existence = gate; body = optional King instructions (may be blank).
 
@@ -115,3 +117,21 @@ use other appropriate test libraries if needed.
 ---
 
 _Personal playbook, copied into each project. Add project-specific sections (product, stack, commands) below as the repo matures._
+
+<!-- verasic-governance:start -->
+## GitHub agent harness
+
+- Load `GH_TOKEN` before any `gh` mutation: `source .cursor/skills/verasic-github-cli-init/scripts/load-gh-env.sh` (or `.agents/skills/` equivalent).
+- Verify with `bash .cursor/skills/verasic-github-cli-init/scripts/check-gh.sh` — never bare `gh auth status` in chat.
+- Prefer HTTPS remotes with PAT for agent pushes when SSH is unavailable.
+
+## Governance routing
+
+Mutating GitHub operations (repo create, settings, branch protection, CI bootstrap, transfer prep) require the **verasic-github-governance** skill — read `references/governance-protocol.md` and follow `references/factory-protocol.md`.
+
+Soft enforcement (hooks + CI culture + doctor) is the default on private Free plans. OpenTofu hard protection applies only when plan allows and `enable_hard_protection=true`.
+
+Required CI status check name: **`ci`**.
+
+Full spec: install **verasic-github-governance** from [verasic-skills](https://github.com/Milkywayrules/verasic-skills) (`skills/verasic-github-governance/SKILL.md`).
+<!-- verasic-governance:end -->

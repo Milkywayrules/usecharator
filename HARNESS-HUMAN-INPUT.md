@@ -115,6 +115,7 @@ Orchestrator checks every box; no King creds required (agent generates secrets v
 King-authored rules live in `AGENTS.md`; agents mirror operational discipline here because agents must not edit that file.
 
 - append human blockers and open decisions to this file immediately when discovered — never leave it empty while blockers exist
+- **notify King in chat** whenever new unchecked King-action items are appended here (summary + link to section)
 - automation loop ON only when King creates `AGENTS_START_FLAG` (see `harness_gate()` in `AGENTS.md`); target 100% done & production-confident before enabling
 - post-harness agent epics (section **H**) run without `AGENTS_START_FLAG` — only live deploy waits on King (sections **A** / **F**)
 - orchestrator may research, propose, and run right-hand reviews at any time
