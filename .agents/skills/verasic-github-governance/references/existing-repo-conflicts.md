@@ -10,14 +10,14 @@ Workflows installed or updated by this skill include a YAML comment:
 # verasic-governance-ci: managed
 ```
 
-That marker means the file is safe to update with `--ci-strategy=merge` or default re-run (when managed).
+That marker means the file came from this skill. A default re-run leaves `ci.yml` alone once it differs from the template; `--ci-strategy=merge` or `replace` overwrites it.
 
 ## Conflict tiers
 
 | Tier | Condition | Default behavior | Resolution |
 | --- | --- | --- | --- |
 | **Greenfield** | No `.github/workflows/*.yml` | Write CI template | None |
-| **Managed** | At least one workflow contains the marker | Update managed `ci.yml` (or turborepo template when `turbo.json` exists) | Re-run bootstrap; use `--force` for non-CI files |
+| **Managed** | At least one workflow contains the marker | Keep `ci.yml`; report when it differs from the template | `--ci-strategy=replace` to overwrite; `--force` for non-CI files |
 | **Foreign** | Workflows exist without the marker | **Exit 2** — stop | Pass `--ci-strategy` (see below) |
 
 ## `--ci-strategy` values
@@ -47,7 +47,9 @@ If the block is missing, bootstrap appends it. If present, bootstrap skips unles
 
 ## Other templates
 
-`CONTRIBUTING.md`, `lefthook.yml`, and `.github/pull_request_template.md` remain **copy-if-missing** (or `--force` overwrite). They do not participate in CI conflict detection.
+`CONTRIBUTING.md` and `.github/pull_request_template.md` remain **copy-if-missing** (or `--force` overwrite).
+
+A lefthook config is never replaced, not even with `--force`: bootstrap only writes `lefthook.yml` when no lefthook config exists (`lefthook` or `.lefthook` at the repo root or in `.config/`, as yml, yaml, toml or json). `wire-hooks.sh` then adds the governance entries to the existing file, or prints the snippet and exits 3 when it cannot edit it safely.
 
 ## Related
 

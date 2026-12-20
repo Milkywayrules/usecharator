@@ -15,7 +15,7 @@ Security: see `references/scanner-notes.md` and upstream [SECURITY.md](https://g
 1. Read `references/governance-protocol.md` (model, plan matrix, mutation routing) and `references/factory-protocol.md` (ordered checklist).
 2. Create a **private** repo (default). Do not apply GitHub branch protection on Free private plans.
 3. Prefer init orchestrator: `bash .cursor/skills/verasic-github-governance-init/scripts/factory.sh --yes`
-4. Or manually: `bootstrap-repo.sh` → `wire-hooks.sh` → `lefthook install` → `doctor.sh`
+4. Or manually: `bootstrap-repo.sh` → `wire-hooks.sh` (installs the hooks) → `doctor.sh`
 5. Open first PR to prove CI merge + Actions. Required status check name: **`ci`**.
 6. Verify: `bash .cursor/skills/verasic-github-governance/scripts/doctor.sh`
 
@@ -45,13 +45,14 @@ Security: see `references/scanner-notes.md` and upstream [SECURITY.md](https://g
 | `hooks/pre-push` | Block direct push to default branch (soft layer) |
 | `hooks/pre-commit` | Lightweight reminder on default-branch commits |
 | `scripts/bootstrap-repo.sh` | Copy CI/CONTRIBUTING/lefthook/AGENTS templates (idempotent) |
-| `scripts/wire-hooks.sh` | Wire lefthook or `core.hooksPath` |
-| `scripts/doctor.sh` | Soft-governance readiness (`0`) vs gaps (`2`) |
+| `scripts/wire-hooks.sh` | Wire lefthook or `core.hooksPath`; converts older configs |
+| `scripts/doctor.sh` | Soft-governance readiness (`0`) vs gaps (`2`); fails when pushes to the default branch are not really blocked |
+| `scripts/detect-posture.sh` | Read-only posture tier; init/factory recommend hard when eligible |
 | Dogfood registry `infra/github-governance/` | OpenTofu scaffold for hard rules when plan allows — **not copied to product repos** |
 
 The Cursor subagent (`.cursor/agents/verasic-github-governor.md`) is a thin pointer — never duplicate the spec elsewhere.
 
-Registered in verasic-init manifest (wire-hooks + doctor). Install via `npx skills add Milkywayrules/verasic-skills` or bundle tag `@v0.2.4`.
+Registered in verasic-init manifest (wire-hooks + doctor). Install via `npx skills add Milkywayrules/verasic-skills` or bundle tag `@v0.2.9`.
 
 ## Hard rules
 

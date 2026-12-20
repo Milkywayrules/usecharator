@@ -34,8 +34,7 @@ Or manually:
 
 ```bash
 bash .cursor/skills/verasic-github-governance/scripts/bootstrap-repo.sh
-bash .cursor/skills/verasic-github-governance/scripts/wire-hooks.sh
-lefthook install   # when lefthook is available
+bash .cursor/skills/verasic-github-governance/scripts/wire-hooks.sh   # installs the hooks; exits 3 if lefthook is missing
 ```
 
 **Existing CI?** If `.github/workflows/` already has foreign workflows, bootstrap stops (exit 2). See `references/existing-repo-conflicts.md` and pass `--ci-strategy=skip|merge|replace`.
@@ -49,6 +48,7 @@ Expected artifacts:
 - `CONTRIBUTING.md`
 - `.github/verasic-governance/hooks/pre-push` + `pre-commit`
 - `lefthook.yml` — references repo-local governance hooks; `wire-hooks.sh` adds `commit-msg` when verasic-git-commits-convention is installed
+- `.lefthook/pre-push/verasic-governance` — lefthook script that runs the governance pre-push
 - `.github/pull_request_template.md` (optional brief)
 
 ## Step 3 — Initial commit + push (feature branch)
@@ -78,7 +78,7 @@ Or: `factory.sh --yes --open-pr`
 bash .cursor/skills/verasic-github-governance/scripts/doctor.sh
 ```
 
-Exit `0` = soft governance ready.
+Exit `0` = soft governance ready, including a check that a push to the default branch is really blocked in this clone. Each clone needs `wire-hooks.sh` (or `lefthook install`) once.
 
 ## Step 6 — Hard protection (when plan allows)
 
@@ -92,8 +92,8 @@ Exit `0` = soft governance ready.
 
 Safe to re-run:
 
-- `bootstrap-repo.sh` — skips existing files unless `--force`; CI uses marker + `--ci-strategy`
-- `wire-hooks.sh` — no-op when already wired
+- `bootstrap-repo.sh` — skips existing files unless `--force`; never replaces a lefthook config or an edited `ci.yml` (use `--ci-strategy=replace` for that)
+- `wire-hooks.sh` — no-op when already wired; converts the pre-0.3.0 lefthook command to a script
 - `doctor.sh` — read-only
 - `factory.sh` — plan by default; `--yes` applies
 
