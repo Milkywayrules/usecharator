@@ -8,10 +8,10 @@ pre-commit:
       run: bash .github/verasic-governance/hooks/pre-commit
 
 pre-push:
-  commands:
-    governance-pre-push:
+  scripts:
+    "verasic-governance":
+      runner: bash
       use_stdin: true
-      run: bash .github/verasic-governance/hooks/pre-push {1}
 
 # commit-msg wired by wire-hooks.sh when verasic-git-commits-convention is present:
 #   .agents/skills/verasic-git-commits-convention/hooks/commit-msg (preferred)

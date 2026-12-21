@@ -2,16 +2,20 @@
 # Hooks are copied to .github/verasic-governance/hooks/ by bootstrap-repo.sh
 # commit-msg: run wire-hooks.sh after verasic-git-commits-convention is installed (verasic-init)
 
+# without this, a git client that cannot find lefthook runs no hooks at all
+assert_lefthook_installed: true
+
 pre-commit:
   commands:
     governance-pre-commit:
       run: bash .github/verasic-governance/hooks/pre-commit
 
+# keep this a script: lefthook skips commands when a push has no changed files
 pre-push:
-  commands:
-    governance-pre-push:
+  scripts:
+    "verasic-governance":
+      runner: bash
       use_stdin: true
-      run: bash .github/verasic-governance/hooks/pre-push {1}
 
 # commit-msg wired by wire-hooks.sh when verasic-git-commits-convention is present:
 #   .agents/skills/verasic-git-commits-convention/hooks/commit-msg (preferred)

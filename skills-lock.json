@@ -1,167 +1,173 @@
 {
-  "version": 1,
   "skills": {
     "dio-dont-trust-your-memory-check-the-docs-first": {
-      "source": "Milkywayrules/dioilham-skills",
-      "sourceType": "github",
+      "computedHash": "eacdfaadc0d1d8e60112183b86601da615efb7c01ffc4e0672ac4967a714e7a2",
       "skillPath": "skills/dio-dont-trust-your-memory-check-the-docs-first/SKILL.md",
-      "computedHash": "a6ac194b1f3366f9f9d3f691c229ad3096823fe3e7c79fe5f1b9394d88e7c96d"
+      "source": "Milkywayrules/dioilham-skills",
+      "sourceType": "github"
     },
     "dio-i-changed-my-mind": {
-      "source": "Milkywayrules/dioilham-skills",
-      "sourceType": "github",
+      "computedHash": "8e3feb4d48e1c8109d14b0d50a5cf13ee5643a0e54699f59ec91e712d2959ce0",
       "skillPath": "skills/dio-i-changed-my-mind/SKILL.md",
-      "computedHash": "9c304e98f69d61c619ea70fd256a74b6157869a54f479ff6434511a76be41a2c"
+      "source": "Milkywayrules/dioilham-skills",
+      "sourceType": "github"
     },
     "dio-no-new-options": {
-      "source": "Milkywayrules/dioilham-skills",
-      "sourceType": "github",
+      "computedHash": "85e18870a403a3f575362f7fde0e4b23f555205d39b6311e754739b57c946acf",
       "skillPath": "skills/dio-no-new-options/SKILL.md",
-      "computedHash": "1a26ef14f88d846c346b00d63f8866b47d7146d1571313b173d4d983509866ea"
+      "source": "Milkywayrules/dioilham-skills",
+      "sourceType": "github"
     },
     "dio-ok-i-go-with-your-recommendations": {
-      "source": "Milkywayrules/dioilham-skills",
-      "sourceType": "github",
+      "computedHash": "bb04138de2f9488097ad225be61fd2d00010badf96bca8ee848a0c1ec0aa8cd9",
       "skillPath": "skills/dio-ok-i-go-with-your-recommendations/SKILL.md",
-      "computedHash": "4a30676ab91375f0c85a030e0b47b5da3529e0d3bf0feb7983b51048f68ae1ca"
+      "source": "Milkywayrules/dioilham-skills",
+      "sourceType": "github"
     },
     "dio-one-breath-recap": {
-      "source": "Milkywayrules/dioilham-skills",
-      "sourceType": "github",
+      "computedHash": "6d2a868e08e4eb3908fe43ff13a53dad5e03a9e1fd4f4247dae48147f2383d41",
       "skillPath": "skills/dio-one-breath-recap/SKILL.md",
-      "computedHash": "58538d78f82a23d9c19b476bad5c349e2f55aebe97770c3eb8cec5b6944c9270"
+      "source": "Milkywayrules/dioilham-skills",
+      "sourceType": "github"
     },
     "dio-park-this-for-later-with-enough-context": {
-      "source": "Milkywayrules/dioilham-skills",
-      "sourceType": "github",
+      "computedHash": "23e04cbf4d673ee025410ce273377a03d8a8fd22d16dd8a367561be405254e8a",
       "skillPath": "skills/dio-park-this-for-later-with-enough-context/SKILL.md",
-      "computedHash": "77231c30617b6c4b6dcca0f0b210049ec9fd675ffe7acff79f1ab55cbcf7474d"
+      "source": "Milkywayrules/dioilham-skills",
+      "sourceType": "github"
     },
     "dio-refine-prompt": {
-      "source": "Milkywayrules/dioilham-skills",
-      "sourceType": "github",
+      "computedHash": "a6d330f74dc85443cd51cbfce6693403b35bcbbf790a44f86ac68248cec5b092",
       "skillPath": "skills/dio-refine-prompt/SKILL.md",
-      "computedHash": "19e4001f2b6e7a3c187e7b334e94f36292a88b38b1d89ed78a83dcb4d768ac21"
+      "source": "Milkywayrules/dioilham-skills",
+      "sourceType": "github"
     },
     "dio-stop-exploring-pick-one": {
-      "source": "Milkywayrules/dioilham-skills",
-      "sourceType": "github",
+      "computedHash": "bd89241e317c741a662664dddd43aef350dbdc24317e3d0850297d0abdaec2e1",
       "skillPath": "skills/dio-stop-exploring-pick-one/SKILL.md",
-      "computedHash": "50f4c5c7e797de877d1be5f9054de32e8610ddba038744909d498d5782bdccf0"
+      "source": "Milkywayrules/dioilham-skills",
+      "sourceType": "github"
     },
     "dio-summarize-only-the-deltas-since-last-checkpoint": {
-      "source": "Milkywayrules/dioilham-skills",
-      "sourceType": "github",
+      "computedHash": "cb83a6704da552fc863b2b5202e3b78f80530c9261689fd489a81cf2d33c1ea4",
       "skillPath": "skills/dio-summarize-only-the-deltas-since-last-checkpoint/SKILL.md",
-      "computedHash": "24832349f0a0b5736d48ee7f90182f66f89f677f7ed9a0fbf0f13feb2de5047b"
+      "source": "Milkywayrules/dioilham-skills",
+      "sourceType": "github"
     },
     "dio-what-actionable-items-we-have": {
-      "source": "Milkywayrules/dioilham-skills",
-      "sourceType": "github",
+      "computedHash": "7fe06a47cc4848cdcd789aa093e6b93fcb6fcb104536e0c496d69906801ad73b",
       "skillPath": "skills/dio-what-actionable-items-we-have/SKILL.md",
-      "computedHash": "3044e1b59c9989328cef16f56497c619cb29d6a8d9b113f29962f8d01a8eca0e"
+      "source": "Milkywayrules/dioilham-skills",
+      "sourceType": "github"
     },
     "dio-what-assumptions-are-we-running-on": {
-      "source": "Milkywayrules/dioilham-skills",
-      "sourceType": "github",
+      "computedHash": "dbaa7bbec74557ba4b653b44a675a588c8fbf838bd4d8d2254f99bc028b095bc",
       "skillPath": "skills/dio-what-assumptions-are-we-running-on/SKILL.md",
-      "computedHash": "4e35bbe9967a232b0f7440efe2023e9e97d83f70179d0cbacbc297f7e28de5cf"
+      "source": "Milkywayrules/dioilham-skills",
+      "sourceType": "github"
     },
     "dio-what-did-we-decide-and-why": {
-      "source": "Milkywayrules/dioilham-skills",
-      "sourceType": "github",
+      "computedHash": "114cd3c00d2148f6577e5fc0fa32d6e0468fa5dc5e640b78f2843dec2064be2b",
       "skillPath": "skills/dio-what-did-we-decide-and-why/SKILL.md",
-      "computedHash": "81c4b162730aca1626362d4a9e0aa153f7276af68cf6e2482c5db44d319f82e9"
+      "source": "Milkywayrules/dioilham-skills",
+      "sourceType": "github"
     },
     "dio-what-is-still-open-or-unresolved": {
-      "source": "Milkywayrules/dioilham-skills",
-      "sourceType": "github",
+      "computedHash": "a1050e700bf35a10fb78af9e5f44989b22ce767fe9be13b252f8566ef14727de",
       "skillPath": "skills/dio-what-is-still-open-or-unresolved/SKILL.md",
-      "computedHash": "462e6621086f0f0912f02ce2e9da0659db9e40c1a22cca97c4977cb98e95ccde"
+      "source": "Milkywayrules/dioilham-skills",
+      "sourceType": "github"
     },
     "dio-what-our-current-work-status": {
-      "source": "Milkywayrules/dioilham-skills",
-      "sourceType": "github",
+      "computedHash": "5d499d7975e1edb99604c6365de9beaa4d5e07e72f81f544d896190e92a775a8",
       "skillPath": "skills/dio-what-our-current-work-status/SKILL.md",
-      "computedHash": "6e152ddeaadb250938f3a077cf0163718f6d2aeb0455d59b80ba54a6b929709b"
+      "source": "Milkywayrules/dioilham-skills",
+      "sourceType": "github"
     },
     "verasic-agent-disclosure": {
-      "source": "Milkywayrules/verasic-skills",
-      "sourceType": "github",
+      "computedHash": "c5b59635e5536619ea7fc53066dcd04c92cb3e3c2c57e5ebc6a2da703ef23171",
       "skillPath": "skills/verasic-agent-disclosure/SKILL.md",
-      "computedHash": "432d0beee597a726cd9c089b2ccc8b680936f13a5942b69c2e81c00effd57dba"
+      "source": "Milkywayrules/verasic-skills",
+      "sourceType": "github"
     },
     "verasic-bugbot": {
-      "source": "Milkywayrules/verasic-skills",
-      "sourceType": "github",
+      "computedHash": "078d022f703d5b9081dc6e1aa724238552c077121e22491c6a65ddd144006cc6",
       "skillPath": "skills/verasic-bugbot/SKILL.md",
-      "computedHash": "e68b534b6026e39faa73a6960a647ff03c8eefed5835c0551669744236d073c1"
+      "source": "Milkywayrules/verasic-skills",
+      "sourceType": "github"
     },
     "verasic-deep-research": {
-      "source": "Milkywayrules/verasic-skills",
-      "sourceType": "github",
+      "computedHash": "e618698eb360ba2dc7bc11cfba15f7f0ebd33aee7bab48aa9f7794a621a11e4f",
       "skillPath": "skills/verasic-deep-research/SKILL.md",
-      "computedHash": "5279b3677313b19cc2e0671f88c95698624e263afaf20748610a80523782cc3e"
+      "source": "Milkywayrules/verasic-skills",
+      "sourceType": "github"
     },
     "verasic-fusion": {
-      "source": "Milkywayrules/verasic-skills",
-      "sourceType": "github",
+      "computedHash": "96fcfc17d2a802ea6ffc0b55c5725b641be16bd8363cbe18dc548bcfd24af6a5",
       "skillPath": "skills/verasic-fusion/SKILL.md",
-      "computedHash": "0a274cdb78035bc82d25463147e69d081191d00b990c08b7f5df697d37c36187"
+      "source": "Milkywayrules/verasic-skills",
+      "sourceType": "github"
     },
     "verasic-git-commits": {
-      "source": "milkywayrules/verasic-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/verasic-git-commits/SKILL.md",
-      "computedHash": "7e1a0195f21ea82c0410eaf6407a4afd635ba622a8a057b72313de24cecf7b0f"
+      "source": "milkywayrules/verasic-skills",
+      "sourceType": "github"
     },
     "verasic-git-commits-audit": {
-      "source": "Milkywayrules/verasic-skills",
-      "sourceType": "github",
+      "computedHash": "7611df182104f3562766b14b6a00de1c02a1a2266d7b78aa677730564b98f973",
       "skillPath": "skills/verasic-git-commits-audit/SKILL.md",
-      "computedHash": "e77736bf3cbc63d76a46f9cebede32f1de7aea0c172901ecba75b75f6221df33"
+      "source": "Milkywayrules/verasic-skills",
+      "sourceType": "github"
     },
     "verasic-git-commits-convention": {
-      "source": "Milkywayrules/verasic-skills",
-      "sourceType": "github",
+      "computedHash": "f7a90cf988038b8295cfba620a16b4108f5e00cd9672c0401aed87e061106514",
       "skillPath": "skills/verasic-git-commits-convention/SKILL.md",
-      "computedHash": "0e92553a9413b4b9a617df4da72213a08f256a3c487fba99da8b8bcf7597d73d"
+      "source": "Milkywayrules/verasic-skills",
+      "sourceType": "github"
     },
     "verasic-github-cli-init": {
-      "source": "Milkywayrules/verasic-skills",
-      "sourceType": "github",
+      "computedHash": "157a6d5926b5fb4ab7dc2dc3a3ce9b5693c64b48f1f344dfec385e8d9e84dc59",
       "skillPath": "skills/verasic-github-cli-init/SKILL.md",
-      "computedHash": "e6ac7927bb7d7fa6213b8fb212cef3f882d18173785411fb1b5465076b819a3e"
+      "source": "Milkywayrules/verasic-skills",
+      "sourceType": "github"
     },
     "verasic-github-env": {
-      "source": "milkywayrules/verasic-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/verasic-github-env/SKILL.md",
-      "computedHash": "f51916af9ac7ac16087150d0fbcb8c3355b5748bd18bd6c1ccfbf2327645664f"
+      "source": "milkywayrules/verasic-skills",
+      "sourceType": "github"
     },
     "verasic-github-governance": {
-      "source": "Milkywayrules/verasic-skills",
-      "sourceType": "github",
+      "commit": "d5253248ba810b37fe99c8eadb87566066067238",
+      "computedHash": "dd1ad2089d3207e64ad8103520db5c6b7e8b39e65f014fdef4103ca53f727b8c",
+      "ref": "v0.2.9",
       "skillPath": "skills/verasic-github-governance/SKILL.md",
-      "computedHash": "a75fc477b1629de4e79ca373de1037baa7d056c94599c2fc92e1edcf33191f1f"
+      "source": "Milkywayrules/verasic-skills",
+      "sourceType": "github"
     },
     "verasic-github-governance-init": {
-      "source": "Milkywayrules/verasic-skills",
-      "sourceType": "github",
+      "commit": "d5253248ba810b37fe99c8eadb87566066067238",
+      "computedHash": "3b8bdaab70cc7fc206db80a56678ef575d6510097043347c0533967c50169231",
+      "ref": "v0.2.9",
       "skillPath": "skills/verasic-github-governance-init/SKILL.md",
-      "computedHash": "e2497a2ac222fb51825a24e3e85e98244c6e2175b9ac1eaf65a60be955c52555"
+      "source": "Milkywayrules/verasic-skills",
+      "sourceType": "github"
     },
     "verasic-init": {
-      "source": "Milkywayrules/verasic-skills",
-      "sourceType": "github",
+      "commit": "d5253248ba810b37fe99c8eadb87566066067238",
+      "computedHash": "ab304f7a36280ec6a9e932af2ff80448dbbac4a184c3d188c2af610909bdaaa5",
+      "ref": "v0.2.9",
       "skillPath": "skills/verasic-init/SKILL.md",
-      "computedHash": "769309591a69b5ac6f5c4c036db312345b96e6cefcfb0a01b76e04c9daa1019d"
+      "source": "Milkywayrules/verasic-skills",
+      "sourceType": "github"
     },
     "verasic-secbot": {
-      "source": "Milkywayrules/verasic-skills",
-      "sourceType": "github",
+      "computedHash": "8c9f7dd538bde0c5f6e6fa5575288cf01f20975c7d9ab03f6be381b2c5fb45b0",
       "skillPath": "skills/verasic-secbot/SKILL.md",
-      "computedHash": "c67da1607ced748fab41b05ed20857948274b1334e1ca7900f760a3e20e8c34a"
+      "source": "Milkywayrules/verasic-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

@@ -66,6 +66,9 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 TEMPLATES="$SKILL_ROOT/templates"
 
+# shellcheck source=lefthook-lib.sh
+source "$SCRIPT_DIR/lefthook-lib.sh"
+
 if [[ ! -d "$TEMPLATES" ]]; then
   echo "bootstrap-repo: templates/ not found — broken install" >&2
   exit 1
@@ -156,12 +159,13 @@ install_ci_workflow() {
   fi
 
   if [[ -f "$dest" && "$FORCE" -eq 0 && "$CI_STRATEGY" != "replace" ]]; then
-    if grep -qF "$GOV_MARKER" "$dest"; then
-      cp "$src" "$dest"
-      echo "bootstrap-repo: updated managed $dest"
-      return 0
+    if cmp -s "$src" "$dest"; then
+      echo "bootstrap-repo: skip (up to date) $dest"
+    elif grep -qF "$GOV_MARKER" "$dest"; then
+      echo "bootstrap-repo: skip (differs from template, kept) $dest — use --ci-strategy=replace to overwrite"
+    else
+      echo "bootstrap-repo: skip (exists) $dest"
     fi
-    echo "bootstrap-repo: skip (exists) $dest"
     return 0
   fi
 
@@ -218,7 +222,15 @@ resolve_ci_conflict
 install_ci_workflow
 
 copy_if_missing "$TEMPLATES/CONTRIBUTING.md" "$REPO_ROOT/CONTRIBUTING.md"
-copy_if_missing "$TEMPLATES/lefthook.yml" "$REPO_ROOT/lefthook.yml"
+# never replace a lefthook config, not even with --force: it can hold the repo's
+# own hooks, and a second config file would silently take precedence over it
+if lefthook_config="$(gov_lefthook_config)"; then
+  echo "bootstrap-repo: skip (exists) $lefthook_config — wire-hooks.sh adds governance to it"
+else
+  cp "$TEMPLATES/lefthook.yml" "$REPO_ROOT/lefthook.yml"
+  echo "bootstrap-repo: wrote $REPO_ROOT/lefthook.yml"
+  copy_if_missing "$TEMPLATES/.lefthook/pre-push/$GOV_SCRIPT" "$REPO_ROOT/.lefthook/pre-push/$GOV_SCRIPT"
+fi
 copy_if_missing "$TEMPLATES/.github/pull_request_template.md" "$REPO_ROOT/.github/pull_request_template.md"
 
 merge_agents_md
@@ -246,8 +258,8 @@ for hook in pre-push pre-commit; do
 done
 
 if [[ ! -f "$REPO_ROOT/.gitignore" ]]; then
-  printf '%s\n' '# local' '.lefthook-local.yml' > "$REPO_ROOT/.gitignore"
+  printf '%s\n' '# local' 'lefthook-local.yml' '.lefthook-local.yml' > "$REPO_ROOT/.gitignore"
   echo "bootstrap-repo: wrote .gitignore (minimal)"
 fi
 
-echo "bootstrap-repo: done — run wire-hooks.sh && lefthook install"
+echo "bootstrap-repo: done — run wire-hooks.sh"

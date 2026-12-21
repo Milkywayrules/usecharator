@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Entry point lefthook runs on pre-push. It is a lefthook script, not a command:
+# lefthook skips commands when it finds no changed files, and that let pushes to
+# the default branch through. Scripts always run.
+exec bash .github/verasic-governance/hooks/pre-push "$@"
